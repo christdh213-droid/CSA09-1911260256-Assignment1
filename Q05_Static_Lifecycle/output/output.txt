@@ -1,0 +1,11 @@
+[JVM of branch MAIN] first two static tokens: 1, 2
+--- Two branches in ONE JVM share the static counter ---
+Adyar   gets 3
+Tambaram gets 4 (its first token should be 1)
+--- One counter object per branch ---
+ADY-001 ADY-002 TAM-001
+--- References and lifetime ---
+objects registered = 2, a == b is true
+a = null, b still refers: Ravi is alive
+b = null as well: collected in this run
+count after collection = 2 (static field is unaffected)
