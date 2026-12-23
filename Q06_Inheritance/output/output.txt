@@ -1,0 +1,11 @@
+Constructor order:
+  1. Patient constructor for Ravi
+  2. WalkInPatient constructor
+  1. Patient constructor for Asha
+  2. AppointmentPatient constructor
+  1. Patient constructor for Kumar
+  2. EmergencyPatient constructor
+Inherited and specialised behaviour:
+  P101 Ravi priority=10
+  P102 Asha priority=50 prefers 09:30
+  P103 Kumar priority=104 severity=4
