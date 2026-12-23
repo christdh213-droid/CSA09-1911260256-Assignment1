@@ -1,0 +1,16 @@
+--- (a) Slot allocation ---
+P1 General: doctor 0 at 09:00
+P2 General: doctor 2 at 09:15
+P3 General: doctor 0 at 10:00
+P4 General: no slot, moved to waiting list
+P5 Cardiology: doctor 1 at 11:00
+P6 Cardiology: no slot, moved to waiting list
+P7 rejected: no doctor has specialisation Dental
+--- (b) Queue selection ---
+call Sita emergency 70 sev 5 (score 105)
+call Kumar emergency 45 sev 3 (score 103)
+call Mohan walk-in 60 (score 40)
+call Asha appointment 28 (score 20)
+call Ravi walk-in 34 (score 10)
+call Divya walk-in 59 (score 10)
+queue empty, loop ends

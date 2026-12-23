@@ -1,0 +1,65 @@
+ALGORITHM AllocateNextSlot
+INPUT  : patient, specialisation, notBefore, doctor[0..n-1],
+         slot[d][0..m(d)-1] sorted by time, booked[d][s] (NULL = free)
+OUTPUT : the new appointment, or NULL when the patient is wait-listed
+BEGIN
+  1.  bestD <- -1 ; bestS <- -1 ; firstMatch <- -1
+  2.  FOR d <- 0 TO n-1 DO
+  3.      IF doctor[d].specialisation != specialisation THEN
+  4.          CONTINUE                              // wrong department
+  5.      END IF
+  6.      IF firstMatch = -1 THEN firstMatch <- d END IF
+  7.      FOR s <- 0 TO m(d)-1 DO
+  8.          IF slot[d][s] < notBefore OR booked[d][s] != NULL THEN
+  9.              CONTINUE                          // too early or taken
+ 10.          END IF
+ 11.          IF patientBusyAt(patient, slot[d][s]) THEN
+ 12.              CONTINUE                          // would clash for the patient
+ 13.          END IF
+ 14.          IF bestD = -1 OR slot[d][s] < slot[bestD][bestS] THEN
+ 15.              bestD <- d ; bestS <- s
+ 16.          END IF
+ 17.          BREAK                                 // later slots of d cannot be better
+ 18.      END FOR
+ 19.  END FOR
+ 20.  IF firstMatch = -1 THEN
+ 21.      ERROR "no doctor has this specialisation"
+ 22.  END IF
+ 23.  IF bestD = -1 THEN
+ 24.      APPEND patient TO waiting[firstMatch]
+ 25.      RETURN NULL
+ 26.  END IF
+ 27.  booked[bestD][bestS] <- NEW Appointment(patient, doctor[bestD], slot[bestD][bestS])
+ 28.  RETURN booked[bestD][bestS]
+END
+
+ALGORITHM SelectNextPatient
+INPUT  : token[0..count-1] in order of issue, doctor
+OUTPUT : the token to call, or NULL when nobody is waiting for this doctor
+BEGIN
+  1.  best <- NULL
+  2.  FOR i <- 0 TO count-1 DO
+  3.      IF token[i].status != WAITING OR token[i].doctor != doctor THEN
+  4.          CONTINUE
+  5.      END IF
+  6.      IF best = NULL OR priority(token[i].patient) > priority(best.patient) THEN
+  7.          best <- token[i]                      // ">" keeps the earlier token on a tie
+  8.      END IF
+  9.  END FOR
+ 10.  IF best = NULL THEN
+ 11.      RETURN NULL
+ 12.  END IF
+ 13.  best.status <- CALLED
+ 14.  RETURN best
+END
+
+FUNCTION priority(patient)
+BEGIN
+  1.  SWITCH patient.category
+  2.      CASE EMERGENCY   : RETURN 100 + patient.severity      // severity 1..5
+  3.      CASE APPOINTMENT : score <- 20
+  4.      CASE WALK_IN     : score <- 10
+  5.  END SWITCH
+  6.  IF patient.age >= 60 THEN score <- score + 30 END IF
+  7.  RETURN score
+END
