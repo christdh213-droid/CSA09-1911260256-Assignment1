@@ -1,0 +1,8 @@
+Ravi phone: not given
+Asha with Dr Arjun on 2026-12-28 at 11:00
+Bill for Asha: Rs 600.00 UNPAID
+Bill for Ravi: Rs 300.00 PAID
+Rejected: ID must not be blank
+Rejected: age must be 0 to 120, got 130
+Rejected: fee must not be negative
+Rejected: bill is already paid
