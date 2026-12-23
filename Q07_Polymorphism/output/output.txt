@@ -1,0 +1,11 @@
+--- Runtime polymorphism: one call, three results ---
+Ravi (WalkInPatient) -> 10
+Asha (AppointmentPatient) -> 50
+Kumar (EmergencyPatient) -> 104
+--- Overloading: version with a waiting time ---
+Ravi after 95 minutes -> 13
+--- equals() and hashCode() ---
+same object (==)  : false
+same patient      : true
+same hash code    : true
+different patient : false
