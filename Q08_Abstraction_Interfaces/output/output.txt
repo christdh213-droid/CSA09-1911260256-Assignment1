@@ -1,0 +1,7 @@
+Ravi queue: normal
+  SMS to 9876500001: your token is ready
+Kumar queue: URGENT
+  SMS to 9876500003: your token is ready
+due before payment: 300.00
+due after payment : 0
+Rejected: invalid phone number: 12345
