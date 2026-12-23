@@ -1,0 +1,6 @@
+Each line plants one deliberate bug in a copy of the Q10 code and lists the tests that fail.
+1. promoted tele patient booked in person : E07  E08  
+2. tie in the queue goes to the later token: B25  
+3. senior starts at 61 instead of 60       : B25  B28  E10  
+4. patient double-booking check removed    : B17  
+5. emergency allowed to use tele           : E05  E06  

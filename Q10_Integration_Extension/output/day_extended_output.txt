@@ -1,0 +1,26 @@
+Doctor Dr Meena added with 3 slots
+Doctor Dr Arjun added with 1 slots
+SMS to 9876500001: booked A1 Asha with Dr Meena on 2026-12-28 at 09:00
+SMS to 9876500002: booked A2 Bala with Dr Meena on 2026-12-28 at 09:30 by video, room TELE-A2
+SMS to 9876500003: booked A3 Charu with Dr Meena on 2026-12-28 at 10:00 by video, room TELE-A3
+SMS to 9876500004: booked A4 Devi with Dr Arjun on 2026-12-28 at 11:00
+Esha: no slot, added to waiting list
+Subsidy approved for Bala
+REJECTED line 10: no patient with ID P999
+Token MAIN-001 for Kumar (priority 103)
+Cancelled for P204; SMS to 9876500005: slot free, booked A5 Esha with Dr Arjun on 2026-12-28 at 11:00 by video, room TELE-A5
+Token MAIN-002 for Asha
+Token MAIN-003 for Bala
+Token MAIN-004 for Charu
+Token MAIN-005 for Esha
+Dr Meena calls EMERGENCY | bill MAIN-001 Kumar Rs 500.00 (emergency +200)
+Dr Meena calls APPOINTMENT | bill MAIN-004 Charu Rs 180.00 (senior 20% off)
+Dr Meena calls APPOINTMENT | bill MAIN-002 Asha Rs 300.00 (standard)
+Dr Meena calls APPOINTMENT | bill MAIN-003 Bala Rs 112.50 (subsidised 50% off)
+Dr Arjun calls APPOINTMENT | bill MAIN-005 Esha Rs 450.00 (standard)
+Paid MAIN-003 Bala Rs 112.50 (subsidised 50% off)
+===== DAILY SUMMARY =====
+Patients registered : 6 (walk-in 0, appointment 5, emergency 1)
+Appointments        : 4 booked (3 tele), 0 wait-listed
+Tokens              : 5 issued, 0 still waiting
+Bills               : 5 (1 subsidised), billed Rs 1542.50, collected Rs 112.50, due Rs 1430.00

@@ -1,0 +1,16 @@
+Q9 source compared with Q10 source (git diff --no-index --numstat). Columns: added, removed, file.
+
+MODIFIED
+12   3   app/HealthCentreApp.java
+30   6   service/AppointmentService.java
+10   0   service/BillingService.java
+ 4   2   service/SummaryService.java
+ 3   1   service/WaitingRequest.java
+
+NEW
+30   0   model/TeleAppointment.java
+22   0   service/SubsidisedFeePolicy.java
+26   0   service/SubsidyRegister.java
+64   0   test/ExtensionTests.java
+
+UNCHANGED: 20 of 25 files, including all 12 model classes and BaselineTests.java

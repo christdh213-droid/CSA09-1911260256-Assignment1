@@ -1,0 +1,29 @@
+Doctor Dr Meena added with 3 slots
+Doctor Dr Arjun added with 1 slots
+SMS to 9876500001: booked A1 Asha with Dr Meena on 2026-12-28 at 09:00
+SMS to 9876500002: booked A2 Bala with Dr Arjun on 2026-12-28 at 11:00
+Charu: no slot, added to waiting list
+REJECTED line 9: age must be 0 to 120, got 130
+REJECTED line 10: ID must not be blank
+REJECTED line 11: patient ID P101 is already registered
+REJECTED line 12: not a number
+REJECTED line 13: fee must not be negative: -50
+Token MAIN-001 for Ravi (priority 10)
+Token MAIN-002 for Mohan (priority 40)
+Token MAIN-003 for Asha
+Token MAIN-004 for Kumar (priority 104)
+Cancelled for P102; SMS to 9876500003: slot free, booked A3 Charu with Dr Arjun on 2026-12-28 at 11:00
+Token MAIN-005 for Charu
+Dr Meena calls EMERGENCY | bill MAIN-004 Kumar Rs 500.00 (emergency +200)
+Dr Meena calls WALK-IN | bill MAIN-002 Mohan Rs 240.00 (senior 20% off)
+Dr Meena calls APPOINTMENT | bill MAIN-003 Asha Rs 300.00 (standard)
+Dr Arjun calls APPOINTMENT | bill MAIN-005 Charu Rs 600.00 (standard)
+Nobody is waiting for Dr Arjun
+Paid MAIN-004 Kumar Rs 500.00 (emergency +200)
+Paid MAIN-002 Mohan Rs 240.00 (senior 20% off)
+REJECTED line 28: bill for token MAIN-002 is already paid
+===== DAILY SUMMARY =====
+Patients registered : 6 (walk-in 2, appointment 3, emergency 1)
+Appointments        : 2 booked (0 tele), 0 wait-listed
+Tokens              : 5 issued, 1 still waiting
+Bills               : 4 (0 subsidised), billed Rs 1640.00, collected Rs 740.00, due Rs 900.00

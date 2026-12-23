@@ -1,0 +1,17 @@
+E01 | Normal | Tele booking takes the next free slot | 09:00 | 09:00 | PASS
+E02 | Normal | The object is a TeleAppointment with a room code | TELE-A1 | TELE-A1 | PASS
+E03 | Invalid | In-person booking in a slot used by tele | rejected | rejected | PASS
+E04 | Normal | Old three-argument call still books in person | false | false | PASS
+E05 | Invalid | Emergency patient asks for tele when the day is full | rejected | rejected | PASS
+E06 | Invalid | The rejected emergency was not wait-listed | 0 | 0 | PASS
+E07 | Boundary | Wait-listed tele patient is still tele after promotion | true | true | PASS
+E08 | Normal | One tele appointment is active | 1 | 1 | PASS
+E09 | Normal | Tele, standard patient: 300 x 0.75 | 225.00 | 225.00 | PASS
+E10 | Normal | Tele, senior: 300 x 0.75 x 0.80 | 180.00 | 180.00 | PASS
+E11 | Normal | In person, subsidised: 300 x 0.50 | 150.00 | 150.00 | PASS
+E12 | Normal | Tele, subsidised: 300 x 0.75 x 0.50 | 112.50 | 112.50 | PASS
+E13 | Boundary | Subsidised senior gets one concession, not two | 150.00 | 150.00 | PASS
+E14 | Boundary | Rounded once, at the end: 99.99 x 0.75 x 0.50 = 37.49625 | 37.50 | 37.50 | PASS
+E15 | Boundary | Subsidised emergency pays half and no surcharge | 150.00 | 150.00 | PASS
+E16 | Invalid | Approve the same patient twice | rejected | rejected | PASS
+TOTAL 16, PASSED 16, FAILED 0
