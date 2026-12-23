@@ -1,0 +1,17 @@
+--- 1. Jagged arrays ---
+D1 Dr Meena (General) | 09:00=P101 09:30=P105 10:00=free 10:30=free | waiting: 
+D2 Dr Arjun (Cardiology) | 11:00=P103 11:30=P108 | waiting: P110,P111
+D3 Dr Latha (Paediatrics) | 09:00=free 09:30=free 10:00=free | waiting: 
+--- 2. Text converted to typed values ---
+OK       P101 age=34 2026-12-28 09:30 fee=300.00
+REJECTED P102|abc|2026-12-28|10:00|300.00  -> not a number
+REJECTED P103|-5|2026-12-28|10:00|300.00  -> age -5 is outside 0-120
+REJECTED P104|67|2026-02-30|10:00|300.00  -> not a real date or time
+OK       P105 age=120 2026-12-28 10:30 fee=450.50
+REJECTED  |40|2026-12-28|11:00|300.00  -> patient ID is blank
+REJECTED P107|29|2026-12-28|11:00|-50  -> fee -50 is negative
+--- 3. Precision and overflow ---
+0.10 added ten times, double     = 0.9999999999999999
+0.10 added ten times, BigDecimal = 1.00
+token stored in short after 32767 = -32768
+token stored in int   after 32767 = 32768
