@@ -1,0 +1,33 @@
+B01 | Normal | Register a walk-in, then find by ID | WP1 | WP1 | PASS
+B02 | Invalid | Register the same ID again | rejected | rejected | PASS
+B03 | Boundary | Age 0 is accepted | 0 | 0 | PASS
+B04 | Boundary | Age 120 is accepted | 120 | 120 | PASS
+B05 | Invalid | Age -1 | rejected | rejected | PASS
+B06 | Invalid | Age 121 | rejected | rejected | PASS
+B07 | Invalid | Blank patient ID | rejected | rejected | PASS
+B08 | Invalid | Phone 12345 | rejected | rejected | PASS
+B09 | Invalid | Old age is kept after a rejected update | 40 | 40 | PASS
+B10 | Boundary | Changing the caller's array does not change the doctor | 09:00 | 09:00 | PASS
+B11 | Invalid | Doctor fee -1 | rejected | rejected | PASS
+B12 | Normal | Earliest slot across two doctors | 09:00 | 09:00 | PASS
+B13 | Boundary | notBefore equal to a slot time | 09:30 | 09:30 | PASS
+B14 | Invalid | Same doctor, same slot | rejected | rejected | PASS
+B15 | Invalid | Time that is not a slot | rejected | rejected | PASS
+B16 | Invalid | Unknown specialisation | rejected | rejected | PASS
+B17 | Invalid | Same patient, same time, other doctor | rejected | rejected | PASS
+B18 | Boundary | No free slot returns null | null | null | PASS
+B19 | Normal | Three patients on the waiting list | 3 | 3 | PASS
+B20 | Normal | Cancelled slot goes to the senior who can come at 09:00 | P3 | P3 | PASS
+B21 | Invalid | Cancel after check-in | rejected | rejected | PASS
+B22 | Boundary | Empty queue returns null | null | null | PASS
+B23 | Invalid | Second token while still waiting | rejected | rejected | PASS
+B24 | Boundary | Sixth token in a queue of five | rejected | rejected | PASS
+B25 | Normal | Emergency, senior (60), then token order; other doctor skipped | P3 P2 P1 P4 | P3 P2 P1 P4 | PASS
+B26 | Normal | Two branches both start at 001 without a clash | ADY-001 TAM-001 | ADY-001 TAM-001 | PASS
+B27 | Normal | Standard fee on Rs 300 | 300.00 | 300.00 | PASS
+B28 | Boundary | Senior fee starts at age 60 | 240.00 | 240.00 | PASS
+B29 | Normal | Emergency adds Rs 200, even for a senior | 500.00 | 500.00 | PASS
+B30 | Invalid | Bill before the patient is called | rejected | rejected | PASS
+B31 | Invalid | Second bill for one token | rejected | rejected | PASS
+B32 | Invalid | Pay the same bill twice | rejected | rejected | PASS
+TOTAL 32, PASSED 32, FAILED 0
